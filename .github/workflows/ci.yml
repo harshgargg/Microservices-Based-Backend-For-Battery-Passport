@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install and build services
+        run: |
+          for dir in auth-service passport-service document-service notification-service; do \
+            echo \"Installing $dir\"; \
+            cd $dir; npm install; cd -; \
+          done
+      - name: Docker build (services)
+        run: |
+          docker build -t auth-service:ci ./auth-service
+          docker build -t passport-service:ci ./passport-service
+          docker build -t document-service:ci ./document-service
+          docker build -t notification-service:ci ./notification-service
