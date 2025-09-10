@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Battery Passport Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:4001/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "4001", "path": ["api","auth","register"]},
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\",\n  \"role\": \"admin\"\n}"}
+      }
+    },
+    {
+      "name": "Auth Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": {"raw": "http://localhost:4001/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "4001", "path": ["api","auth","login"]},
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\"\n}"}
+      }
+    },
+    {
+      "name": "Create Passport",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": {"raw": "http://localhost:4002/api/passports", "protocol": "http", "host": ["localhost"], "port": "4002", "path": ["api","passports"]},
+        "body": {"mode": "raw", "raw": "{\n  \"data\": {\n    \"generalInformation\": {\n      \"batteryIdentifier\": \"BP-2024-011\"\n    }\n  }\n}"}
+      }
+    },
+    {
+      "name": "Get Passport",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": {"raw": "http://localhost:4002/api/passports/{{passportId}}", "protocol": "http", "host": ["localhost"], "port": "4002", "path": ["api","passports", "{{passportId}}"]}
+      }
+    },
+    {
+      "name": "Upload Document",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": {"raw": "http://localhost:4003/api/documents/upload", "protocol": "http", "host": ["localhost"], "port": "4003", "path": ["api","documents","upload"]},
+        "body": {"mode": "formdata", "formdata": [{"key": "file", "type": "file", "src": "<select a file>"}]}
+      }
+    },
+    {
+      "name": "Get Document URL",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": {"raw": "http://localhost:4003/api/documents/{{docId}}", "protocol": "http", "host": ["localhost"], "port": "4003", "path": ["api","documents","{{docId}}"]}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "token", "value": ""},
+    {"key": "passportId", "value": ""},
+    {"key": "docId", "value": ""}
+  ]
+}
