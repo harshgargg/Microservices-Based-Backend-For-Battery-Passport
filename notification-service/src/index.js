@@ -4,7 +4,9 @@ import nodemailer from 'nodemailer';
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
 import logger from './logger.js';
-import swaggerDoc from './swagger.json' assert { type: 'json' };
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const swaggerDoc = require('./swagger.json');
 
 dotenv.config();
 

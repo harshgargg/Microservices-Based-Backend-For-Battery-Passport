@@ -8,7 +8,9 @@ import { initProducer } from './kafka/producer.js';
 import { notFound, errorHandler } from './middleware/error.js';
 import logger from './logger.js';
 import swaggerUi from 'swagger-ui-express';
-import swaggerDoc from './swagger.json' assert { type: 'json' };
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const swaggerDoc = require('./swagger.json');
 
 dotenv.config();
 

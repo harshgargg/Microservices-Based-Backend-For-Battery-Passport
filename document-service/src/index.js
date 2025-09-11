@@ -7,7 +7,9 @@ import AWS from 'aws-sdk';
 import documentRoutes from './routes/documents.js';
 import logger from './logger.js';
 import swaggerUi from 'swagger-ui-express';
-import swaggerDoc from './swagger.json' assert { type: 'json' };
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const swaggerDoc = require('./swagger.json');
 
 dotenv.config();
 
