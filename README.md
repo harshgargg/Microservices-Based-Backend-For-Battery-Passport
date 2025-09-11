@@ -182,11 +182,11 @@ Below are guidelines to deploy each service to a hosting provider like **Render*
   - `NOTIFY_TO=<notification recipient>`
 
 ### Hosted API (fill after deploy)
-- **GitHub (public)**: https://github.com/<your-org-or-user>/<your-repo>
-- **Auth Service**: https://<auth-host>
-- **Passport Service**: https://<passport-host>
-- **Document Service**: https://<document-host>
-- **Notification Service**: https://<notification-host>
+- **GitHub (public)**: [https://github.com/gi](https://github.com/harshgargg/Microservices-Based-Backend-For-Battery-Passport.git)
+- **Auth Service**: [https://<auth-host>](https://auth-service-t9jd.onrender.com)
+- **Passport Service**: [https://<passport-host>](https://passport-service-z62z.onrender.com)
+- **Document Service**: [https://<document-host>](https://document-service-48x2.onrender.com)
+- **Notification Service**: [https://<notification-host>](https://notification-service-bcxl.onrender.com)
 
 ## Postman
 - Import `postman_collection.json` from repo root.
