@@ -68,20 +68,33 @@ async function start() {
 
   await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {
-      const payload = message.value ? message.value.toString() : '{}';
-      const infoStr = `Topic: ${topic}\nPartition: ${partition}\nPayload: ${payload}`;
-      logger.info('Notification received', { topic, partition, payload });
+      const payloadStr = message.value ? message.value.toString() : '{}';
+      let data = {};
+      try {
+        data = JSON.parse(payloadStr);
+      } catch (e) {
+        logger.warn('Invalid JSON payload', { payload: payloadStr });
+      }
+
+      const to = data.email || process.env.NOTIFY_TO;
+      const infoStr = `Topic: ${topic}\nPartition: ${partition}\nPayload: ${payloadStr}`;
+      logger.info('Notification received', { topic, partition, payload: payloadStr });
+
+      if (!to) {
+        logger.warn('No recipient email found; skipping email send');
+        return;
+      }
 
       try {
         await transporter.sendMail({
           from: process.env.SMTP_USER,
-          to: process.env.NOTIFY_TO,
+          to,
           subject: `Battery Passport Event - ${topic}`,
           text: infoStr,
         });
-        logger.info('Email sent');
+        logger.info('Email sent', { to });
       } catch (err) {
-        logger.warn('Email send failed', { error: err.message });
+        logger.warn('Email send failed', { error: err.message, to });
       }
     },
   });

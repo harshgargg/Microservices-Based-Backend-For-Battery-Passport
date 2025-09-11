@@ -9,7 +9,7 @@ const router = Router();
 router.post('/', authenticate, authorize('admin'), async (req, res) => {
   try {
     const doc = await Passport.create({ data: req.body.data, ownerUserId: req.user.id });
-    await emitEvent(process.env.KAFKA_TOPIC_CREATED, { id: doc._id.toString(), action: 'created', timestamp: Date.now() });
+    await emitEvent(process.env.KAFKA_TOPIC_CREATED, { id: doc._id.toString(), action: 'created', timestamp: Date.now(), userId: req.user.id, email: req.user.email });
     return res.status(201).json(doc);
   } catch (err) {
     return res.status(500).json({ message: 'Server error', error: err.message });
@@ -36,7 +36,7 @@ router.put('/:id', authenticate, authorize('admin'), async (req, res) => {
       { new: true }
     );
     if (!doc) return res.status(404).json({ message: 'Not found' });
-    await emitEvent(process.env.KAFKA_TOPIC_UPDATED, { id: doc._id.toString(), action: 'updated', timestamp: Date.now() });
+    await emitEvent(process.env.KAFKA_TOPIC_UPDATED, { id: doc._id.toString(), action: 'updated', timestamp: Date.now(), userId: req.user.id, email: req.user.email });
     return res.json(doc);
   } catch (err) {
     return res.status(500).json({ message: 'Server error', error: err.message });
@@ -48,7 +48,7 @@ router.delete('/:id', authenticate, authorize('admin'), async (req, res) => {
   try {
     const doc = await Passport.findByIdAndDelete(req.params.id);
     if (!doc) return res.status(404).json({ message: 'Not found' });
-    await emitEvent(process.env.KAFKA_TOPIC_DELETED, { id: doc._id.toString(), action: 'deleted', timestamp: Date.now() });
+    await emitEvent(process.env.KAFKA_TOPIC_DELETED, { id: doc._id.toString(), action: 'deleted', timestamp: Date.now(), userId: req.user.id, email: req.user.email });
     return res.json({ message: 'Deleted' });
   } catch (err) {
     return res.status(500).json({ message: 'Server error', error: err.message });
