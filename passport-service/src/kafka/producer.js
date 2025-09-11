@@ -1,8 +1,18 @@
 import { Kafka } from 'kafkajs';
 
+const brokers = (process.env.KAFKA_BROKERS || 'kafka:29092').split(',');
+
 const kafka = new Kafka({
-  brokers: [process.env.KAFKA_BROKER || 'kafka:29092'],
   clientId: 'passport-service',
+  brokers,
+  ssl: process.env.KAFKA_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  sasl: process.env.KAFKA_SASL_MECHANISM
+    ? {
+        mechanism: process.env.KAFKA_SASL_MECHANISM,
+        username: process.env.KAFKA_SASL_USERNAME,
+        password: process.env.KAFKA_SASL_PASSWORD,
+      }
+    : undefined,
 });
 
 const producer = kafka.producer();

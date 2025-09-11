@@ -8,9 +8,19 @@ import swaggerDoc from './swagger.json' assert { type: 'json' };
 
 dotenv.config();
 
+const brokers = (process.env.KAFKA_BROKERS || 'kafka:29092').split(',');
+
 const kafka = new Kafka({
   clientId: 'notification-service',
-  brokers: [process.env.KAFKA_BROKER || 'kafka:29092'],
+  brokers,
+  ssl: process.env.KAFKA_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  sasl: process.env.KAFKA_SASL_MECHANISM
+    ? {
+        mechanism: process.env.KAFKA_SASL_MECHANISM,
+        username: process.env.KAFKA_SASL_USERNAME,
+        password: process.env.KAFKA_SASL_PASSWORD,
+      }
+    : undefined,
 });
 
 const consumer = kafka.consumer({ groupId: process.env.KAFKA_GROUP_ID || 'notification-service-group' });
