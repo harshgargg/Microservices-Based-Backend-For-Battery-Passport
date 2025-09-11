@@ -1,44 +1,111 @@
 {
   "openapi": "3.0.3",
-  "info": { "title": "Battery Passport Service API", "version": "1.0.0" },
-  "servers": [{"url": "/"}],
+  "info": {
+    "title": "Battery Passport Service API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
   "paths": {
     "/api/passports": {
       "post": {
         "summary": "Create passport (admin)",
-        "parameters": [{"name":"Authorization","in":"header","required":true,"schema":{"type":"string"}}],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": {"type":"object","properties":{"data":{"type":"object"}}, "required":["data"]} } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": { "type": "object" }
+                },
+                "required": ["data"]
+              }
+            }
+          }
         },
-        "responses": {"201": {"description": "Created"}, "403": {"description":"Forbidden"}}
+        "responses": {
+          "201": { "description": "Created" },
+          "403": { "description": "Forbidden" }
+        }
       }
     },
     "/api/passports/{id}": {
       "get": {
         "summary": "Get passport (admin/user)",
         "parameters": [
-          {"name":"id","in":"path","required":true,"schema":{"type":"string"}},
-          {"name":"Authorization","in":"header","required":true,"schema":{"type":"string"}}
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
-        "responses": {"200": {"description": "OK"}, "404": {"description": "Not found"}}
+        "responses": {
+          "200": { "description": "OK" },
+          "404": { "description": "Not found" }
+        }
       },
       "put": {
         "summary": "Update passport (admin)",
         "parameters": [
-          {"name":"id","in":"path","required":true,"schema":{"type":"string"}},
-          {"name":"Authorization","in":"header","required":true,"schema":{"type":"string"}}
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
-        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type":"object","properties":{"data":{"type":"object"}}, "required":["data"]}}}},
-        "responses": {"200": {"description": "OK"}, "404": {"description": "Not found"}}
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": { "type": "object" }
+                },
+                "required": ["data"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OK" },
+          "404": { "description": "Not found" }
+        }
       },
       "delete": {
         "summary": "Delete passport (admin)",
         "parameters": [
-          {"name":"id","in":"path","required":true,"schema":{"type":"string"}},
-          {"name":"Authorization","in":"header","required":true,"schema":{"type":"string"}}
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
         ],
-        "responses": {"200": {"description": "Deleted"}, "404": {"description": "Not found"}}
+        "responses": {
+          "200": { "description": "Deleted" },
+          "404": { "description": "Not found" }
+        }
       }
     }
   }
